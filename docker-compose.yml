@@ -1,0 +1,20 @@
+# Opcional: só para quem NÃO tem MongoDB instalado na máquina.
+#   docker compose up -d     # sobe o MongoDB
+#   docker compose down      # para (os dados ficam no volume)
+#   docker compose down -v   # para e apaga os dados
+services:
+  mongo:
+    image: mongo:7
+    container_name: brasileirao-mongo
+    ports:
+      - "${MONGO_PORT:-27017}:27017"
+    volumes:
+      - mongo-dados:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mongo-dados:
